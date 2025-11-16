@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TathminiAI Persona: Samuel Mwangi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .slides-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .slide {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin: 25px 0 15px 0;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #2c3e50;
+            margin: 20px 0 10px 0;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .highlight {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-box {
+            flex: 1;
+            min-width: 200px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #7f8c8d;
+            border-left: 3px solid #3498db;
+            padding-left: 15px;
+            margin: 20px 0;
+        }
+        
+        .persona-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .persona-avatar {
+            width: 120px;
+            height: 120px;
+            background-color: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            margin-right: 30px;
+        }
+        
+        .persona-info {
+            flex: 1;
+        }
+        
+        .persona-name {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .persona-title {
+            font-size: 1.3rem;
+            color: #7f8c8d;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .slide-counter {
+            text-align: center;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .workflow-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 25px 0;
+        }
+        
+        .workflow-step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 15px;
+            margin: 0 5px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-top: 3px solid #3498db;
+        }
+        
+        .workflow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .workflow-arrow {
+                display: none;
+            }
+            
+            .workflow-step {
+                margin-bottom: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active" id="slide1">
+            <div class="persona-header">
+                <div class="persona-avatar">SM</div>
+                <div class="persona-info">
+                    <h1 class="persona-name">Samuel Mwangi</h1>
+                    <p class="persona-title">Audit Manager / Partner, Nairobi, Kenya</p>
+                </div>
+            </div>
+            
+            <h2>TathminiAI Persona Profile</h2>
+            <p>This presentation outlines the profile, needs, and motivations of Samuel Mwangi, a key target user for TathminiAI in the Kenyan audit market.</p>
+            
+            <div class="highlight">
+                <p><strong>Summary:</strong> Samuel is a mid-tier audit partner in Nairobi juggling multiple SME and NGO clients. Overwhelmed by manual work and client expectations, he seeks a solution that delivers fraud detection, compliance verification, and professional reporting in minutes, not weeks.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Basic Info -->
+        <div class="slide" id="slide2">
+            <h1>Basic Information</h1>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value">38</div>
+                    <div class="stat-label">Age</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">Nairobi</div>
+                    <div class="stat-label">Location</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">8-15</div>
+                    <div class="stat-label">Firm Size</div>
+                </div>
+            </div>
+            
+            <h2>Education & Credentials</h2>
+            <ul>
+                <li>CPA (Kenya)</li>
+                <li>B.Com Accounting</li>
+            </ul>
+            
+            <h2>Client Portfolio</h2>
+            <ul>
+                <li>SMEs</li>
+                <li>NGOs</li>
+                <li>SACCOs</li>
+                <li>Small Corporates</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 3: Goals & Motivations -->
+        <div class="slide" id="slide3">
+            <h1>Goals & Motivations</h1>
+            
+            <ul>
+                <li>Complete audits faster while maintaining quality</li>
+                <li>Reduce fraud risk for clients</li>
+                <li>Offer high-value insights beyond compliance</li>
+                <li>Increase firm profitability without hiring more staff</li>
+                <li>Impress board members and clients with technology-driven solutions</li>
+                <li>Scale audit operations to more clients without proportional staff growth</li>
+            </ul>
+            
+            <div class="quote">
+                "I want to focus on strategic insights, not get bogged down in spreadsheets and manual checks."
+            </div>
+        </div>
+        
+        <!-- Slide 4: Challenges & Pain Points -->
+        <div class="slide" id="slide4">
+            <h1>Challenges & Pain Points</h1>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value">60-70%</div>
+                    <div class="stat-label">Audit time spent on manual work</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">2-4 weeks</div>
+                    <div class="stat-label">To complete a full audit</div>
+                </div>
+            </div>
+            
+            <ul>
+                <li>Manual and repetitive work: Spreadsheets and invoice checking dominate his team's time</li>
+                <li>Slow delivery: Takes weeks to complete audits, frustrating clients</li>
+                <li>Client pressure: NGOs demand real-time donor compliance reporting</li>
+                <li>Fraud detection: Limited ability to find subtle anomalies in large transaction datasets</li>
+                <li>Limited technology adoption: Caseware is expensive; Excel is error-prone</li>
+                <li>Talent shortage: Small team, can't afford more staff, losing business to larger firms</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 5: Technology & Workflow -->
+        <div class="slide" id="slide5">
+            <h1>Technology & Workflow Needs</h1>
+            
+            <h2>Current Tools</h2>
+            <ul>
+                <li>Excel (primary tool)</li>
+                <li>QuickBooks</li>
+                <li>Sage</li>
+                <li>Occasional Caseware Cloud</li>
+            </ul>
+            
+            <h2>Workflow Requirements</h2>
+            <ul>
+                <li>Upload trial balance or accounting data (CSV, Excel, QuickBooks)</li>
+                <li>Scan and detect anomalies quickly</li>
+                <li>Validate compliance with IFRS/GAAP and donor restrictions</li>
+                <li>Track audit progress in real-time</li>
+                <li>Generate reports/memos automatically for clients</li>
+                <li>Share PBC lists and track document submissions</li>
+            </ul>
+            
+            <div class="highlight">
+                <p><strong>Preferred Interface:</strong> Dashboard + conversational AI that explains findings in plain language</p>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Motivators to Adopt TathminiAI -->
+        <div class="slide" id="slide6">
+            <h1>Motivators to Adopt TathminiAI</h1>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value">2 min</div>
+                    <div class="stat-label">vs 2-4 weeks for anomaly detection</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">92%</div>
+                    <div class="stat-label">Fraud detection accuracy</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value">80%</div>
+                    <div class="stat-label">Cheaper than enterprise software</div>
+                </div>
+            </div>
+            
+            <ul>
+                <li>Time savings: Dramatic reduction in audit completion time</li>
+                <li>Accuracy & credibility: High fraud detection accuracy</li>
+                <li>Cost-effective: Significantly cheaper than enterprise alternatives</li>
+                <li>Ease of use: Conversational AI and intuitive dashboards</li>
+                <li>Compliance confidence: Automatically flags IFRS/GAAP and donor fund issues</li>
+                <li>Client satisfaction: Faster delivery, professional reports, actionable insights</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 7: Objections & Concerns -->
+        <div class="slide" id="slide7">
+            <h1>Objections & Concerns</h1>
+            
+            <ul>
+                <li><strong>Job replacement fear:</strong> Worried AI will replace auditors (needs reassurance: AI assists, doesn't replace)</li>
+                <li><strong>Data security:</strong> Concerned about firm/client financial data safety (requires encryption, SOC 2-ready systems)</li>
+                <li><strong>Integration:</strong> Needs seamless integration with current accounting systems (QuickBooks, Sage, Tally)</li>
+                <li><strong>Accuracy skepticism:</strong> Doubtful about AI accuracy until proven on real client data</li>
+            </ul>
+            
+            <div class="highlight">
+                <h3>Key Reassurance Messages</h3>
+                <p>"TathminiAI is your audit assistant, not your replacement. It handles the repetitive work so you can focus on high-value analysis and client relationships."</p>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Messaging That Resonates -->
+        <div class="slide" id="slide8">
+            <h1>Messaging That Resonates</h1>
+            
+            <div class="quote">
+                "Audit smarter, not harder — focus on insights, not spreadsheets."
+            </div>
+            
+            <div class="quote">
+                "Detect fraud in minutes, not weeks."
+            </div>
+            
+            <div class="quote">
+                "Compliant, accurate, and 80% cheaper than legacy tools."
+            </div>
+            
+            <div class="quote">
+                "Your AI audit assistant trained for Kenyan SMEs, NGOs, and SACCOs."
+            </div>
+            
+            <h2>Key Value Propositions</h2>
+            <ul>
+                <li>Time savings and efficiency gains</li>
+                <li>Enhanced fraud detection capabilities</li>
+                <li>Cost-effectiveness compared to alternatives</li>
+                <li>Local market relevance and understanding</li>
+                <li>Professional reporting that impresses clients</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 9: Decision-Making Factors -->
+        <div class="slide" id="slide9">
+            <h1>Decision-Making Factors</h1>
+            
+            <ul>
+                <li><strong>Ease of integration:</strong> How well it works with existing accounting systems</li>
+                <li><strong>Speed of implementation:</strong> Ready-to-use MVP with minimal setup</li>
+                <li><strong>Return on investment:</strong> Reduced audit time = increased client volume</li>
+                <li><strong>Regulatory confidence:</strong> Supports IFRS/GAAP & donor rules compliance</li>
+                <li><strong>Peer adoption:</strong> Recommendations from other Kenyan audit firms</li>
+            </ul>
+            
+            <div class="highlight">
+                <h3>Critical Success Factors</h3>
+                <p>Samuel needs to see clear ROI, seamless integration with his current workflow, and social proof from peers in the Kenyan audit community.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 10: Typical Day With TathminiAI -->
+        <div class="slide" id="slide10">
+            <h1>Typical Day With TathminiAI</h1>
+            
+            <div class="workflow-diagram">
+                <div class="workflow-step">
+                    <h3>1. Upload</h3>
+                    <p>Client's trial balance</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <h3>2. Detect</h3>
+                    <p>Flag unusual transactions</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <h3>3. Review</h3>
+                    <p>Anomalies & risk scores</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <h3>4. Verify</h3>
+                    <p>Compliance checks</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <h3>5. Generate</h3>
+                    <p>Reports & recommendations</p>
+                </div>
+            </div>
+            
+            <ul>
+                <li>Upload client's trial balance to TathminiAI</li>
+                <li>Ask Anomaly Detection Agent: "Flag unusual transactions"</li>
+                <li>Review highlighted anomalies & risk scores</li>
+                <li>Compliance Agent checks donor restrictions or IFRS/GAAP errors</li>
+                <li>Document Intelligence Agent verifies invoices & contracts</li>
+                <li>Supervisor Agent generates audit report & recommendations</li>
+                <li>Share report with client via portal → client responds with missing docs</li>
+                <li>Complete engagement, finalize sign-off, move to next client</li>
+            </ul>
+        </div>
+        
+        <!-- Slide 11: Summary & Value Proposition -->
+        <div class="slide" id="slide11">
+            <h1>Summary & Value Proposition</h1>
+            
+            <div class="persona-header">
+                <div class="persona-avatar">SM</div>
+                <div class="persona-info">
+                    <h1 class="persona-name">Samuel Mwangi</h1>
+                    <p class="persona-title">The Modern Kenyan Audit Partner</p>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>TathminiAI empowers Samuel to:</strong></p>
+                <ul>
+                    <li>Work smarter, not harder - focusing on insights rather than manual tasks</li>
+                    <li>Scale his firm efficiently without proportional staff growth</li>
+                    <li>Impress clients with technology-driven solutions and faster delivery</li>
+                    <li>Remain cost-effective while delivering higher value services</li>
+                    <li>Serve the unique needs of Kenyan SMEs, NGOs, and SACCOs</li>
+                </ul>
+            </div>
+            
+            <h2>Key Transformation</h2>
+            <p>From being overwhelmed by manual work and client expectations to delivering fraud detection, compliance verification, and professional reporting in minutes, not weeks.</p>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="navigation">
+            <button id="prevBtn" disabled>Previous</button>
+            <button id="nextBtn">Next</button>
+        </div>
+        
+        <div class="slide-counter">
+            Slide <span id="currentSlide">1</span> of <span id="totalSlides">11</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const currentSlideEl = document.getElementById('currentSlide');
+            const totalSlidesEl = document.getElementById('totalSlides');
+            
+            let currentSlide = 0;
+            totalSlidesEl.textContent = slides.length;
+            
+            function showSlide(n) {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Show the current slide
+                slides[n].classList.add('active');
+                currentSlide = n;
+                currentSlideEl.textContent = n + 1;
+                
+                // Update button states
+                prevBtn.disabled = n === 0;
+                nextBtn.disabled = n === slides.length - 1;
+            }
+            
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            });
+            
+            // Initialize
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>
